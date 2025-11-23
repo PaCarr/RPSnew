@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .game-container {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .buttons {
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .rock-btn {
+            background-color: #ff7675;
+        }
+
+        .paper-btn {
+            background-color: #74b9ff;
+        }
+
+        .scissors-btn {
+            background-color: #55efc4;
+        }
+
+        #player, #computer, #result {
+            margin: 8px 0;
+        }
+
+        #result {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Rock, Paper, Scissors</h1>
+
+        <p>Choose one to play against the computer:</p>
+
+        <div class="buttons">
+            <button class="rock-btn" onclick="playGame('rock')">Rock</button>
+            <button class="paper-btn" onclick="playGame('paper')">Paper</button>
+            <button class="scissors-btn" onclick="playGame('scissors')">Scissors</button>
+        </div>
+
+        <h3 id="player"></h3>
+        <h3 id="computer"></h3>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        // New variables to track rounds and game state
+        let roundsPlayed = 0;
+        let maxRounds = 3;
+        let gameOver = false;
+        let lastComputerChoice = "";
+
+        function playGame(playerChoice) {
+            // Stop the game if it's already over
+            if (gameOver) {
+                document.getElementById("result").innerHTML = "Game over. Refresh the page to play again.";
+                return;
+            }
+
+            // Stop if user already played 3 times
+            if (roundsPlayed >= maxRounds) {
+                document.getElementById("result").innerHTML = "You have already played " + maxRounds + " times. Game over.";
+                gameOver = true;
+                return;
+            }
+
+            // Show what the player picked
+            document.getElementById("player").innerHTML = "You picked: " + playerChoice;
+
+            // Computer picks randomly - but different from last time
+            let computerChoice;
+
+            do {
+                let randomNum = Math.random();
+
+                if (randomNum < 0.33) {
+                    computerChoice = "rock";
+                } else if (randomNum < 0.66) {
+                    computerChoice = "paper";
+                } else {
+                    computerChoice = "scissors";
+                }
+            } while (computerChoice === lastComputerChoice);
+
+            lastComputerChoice = computerChoice;
+
+            document.getElementById("computer").innerHTML = "Computer picked: " + computerChoice;
+
+            let result = "";
+
+            // Game Logic Using If Statements
+            if (playerChoice === computerChoice) {
+                result = "It's a tie!";
+            }
+
+            if (playerChoice === "rock") {
+                if (computerChoice === "scissors") {
+                    result = "Rock beats scissors! You win!";
+                }
+                if (computerChoice === "paper") {
+                    result = "Paper beats rock! You lose!";
+                }
+            }
+
+            if (playerChoice === "paper") {
+                if (computerChoice === "rock") {
+                    result = "Paper beats rock! You win!";
+                }
+                if (computerChoice === "scissors") {
+                    result = "Scissors beats paper! You lose!";
+                }
+            }
+
+            if (playerChoice === "scissors") {
+                if (computerChoice === "paper") {
+                    result = "Scissors beats paper! You win!";
+                }
+                if (computerChoice === "rock") {
+                    result = "Rock beats scissors! You lose!";
+                }
+            }
+
+            // Count this round
+            roundsPlayed = roundsPlayed + 1;
+
+            // Check for win (stop game if player wins)
+            if (result.indexOf("You win!") !== -1) {
+                gameOver = true;
+                result = result + " You won, so the game has ended.";
+            } else if (roundsPlayed >= maxRounds) {
+                // Stop after 3 rounds
+                gameOver = true;
+                result = result + " You have reached " + maxRounds + " rounds. Game over.";
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+
+</body>
+</html>
